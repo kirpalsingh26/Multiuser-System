@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 120 120" role="img" aria-label="Default profile picture">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="b" />
+      <feBlend in="SourceGraphic" in2="b" mode="normal" />
+    </filter>
+  </defs>
+  <!-- background rounded square -->
+  <rect x="4" y="4" width="112" height="112" rx="18" fill="url(#g1)" />
+
+  <!-- subtle inner circle backdrop -->
+  <circle cx="60" cy="48" r="28" fill="#ffffff22" />
+
+  <!-- head -->
+  <circle cx="60" cy="44" r="14" fill="#f3f4f6" />
+  <!-- torso -->
+  <path d="M36 86c0-14 12-26 24-26s24 12 24 26" fill="#f3f4f6" />
+
+  <!-- camera badge (bottom-right) -->
+  <g transform="translate(72,72)">
+    <circle cx="16" cy="16" r="16" fill="#ffffff" opacity="0.95" />
+    <circle cx="16" cy="16" r="11" fill="#0ea5a3" />
+    <path d="M11 16a5 5 0 1 0 10 0 5 5 0 0 0-10 0z" fill="#fff" />
+    <rect x="6" y="9" width="4" height="2" rx="0.8" fill="#fff" />
+  </g>
+
+  <!-- subtle stroke -->
+  <rect x="4" y="4" width="112" height="112" rx="18" fill="none" stroke="#00000010" />
+</svg>

@@ -1,0 +1,30 @@
+[
+  {
+    "_id": "1762176383819",
+    "sender": "6905d013fdd151dfc93aef18",
+    "receiver": "6908aceaab6539c3f6277876",
+    "status": "accepted",
+    "createdAt": "2025-11-03T13:26:23.819Z"
+  },
+  {
+    "_id": "1762176547582",
+    "sender": "john-doe",
+    "receiver": "test-user-1",
+    "status": "accepted",
+    "createdAt": "2025-11-03T13:29:07.582Z"
+  },
+  {
+    "_id": "1762176785922",
+    "sender": "6905d7d4388c60a895a223d5",
+    "receiver": "6908aceaab6539c3f6277876",
+    "status": "accepted",
+    "createdAt": "2025-11-03T13:33:05.922Z"
+  },
+  {
+    "_id": "1762177019131",
+    "sender": "jane-smith",
+    "receiver": "test-user-1",
+    "status": "pending",
+    "createdAt": "2025-11-03T13:36:59.131Z"
+  }
+]

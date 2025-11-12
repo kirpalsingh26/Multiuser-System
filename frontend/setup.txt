@@ -1,0 +1,10 @@
+Player A                    Server                    Player B
+   |                          |                          |
+   |--[invite]--------------->|                          |
+   |  (creates unique room)   |                          |
+   |                          |--[roomInvite]----------->|
+   |                          |  (real-time via socket)  |
+   |                          |                          |
+   |                          |<---[accept & join]-------|
+   |<--[roomUpdate]-----------|                          |
+   |  (both in same room!)    |--[roomUpdate]----------->|

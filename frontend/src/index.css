@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+* { color-scheme: dark; }
+
+/* Minimal custom tweaks (was luxury, now simplified) */
+body { background-color: #020617; }

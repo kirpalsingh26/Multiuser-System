@@ -1,0 +1,97 @@
+[
+  {
+    "userId": "6905d7d4388c60a895a223d5",
+    "username": "jasnoor",
+    "name": "jasnoor",
+    "email": "jasnoor@gmail.com",
+    "profilePicture": "",
+    "gender": "female",
+    "status": "online",
+    "friends": [
+      "6908aceaab6539c3f6277876"
+    ],
+    "lastSeen": "2025-11-03T14:10:57.898Z",
+    "createdAt": "2025-11-03T12:59:09.540Z"
+  },
+  {
+    "userId": "6905d013fdd151dfc93aef18",
+    "username": "kirpal",
+    "name": "kirpal",
+    "email": "kirpal@gmail.com",
+    "profilePicture": "1761990977234-IMG_3168_Original.jpg",
+    "gender": "male",
+    "status": "online",
+    "friends": [
+      "6908aceaab6539c3f6277876"
+    ],
+    "lastSeen": "2025-11-03T20:22:05.621Z",
+    "createdAt": "2025-11-03T12:59:22.505Z"
+  },
+  {
+    "userId": "test-user-1",
+    "username": "testuser",
+    "name": "Test User",
+    "email": "test@example.com",
+    "profilePicture": "",
+    "gender": "male",
+    "status": "online",
+    "friends": [
+      "john-doe"
+    ],
+    "lastSeen": "2025-11-03T13:04:24.587Z",
+    "createdAt": "2025-11-03T13:04:24.588Z"
+  },
+  {
+    "userId": "john-doe",
+    "username": "johndoe",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "profilePicture": "",
+    "gender": "male",
+    "status": "online",
+    "friends": [
+      "test-user-1"
+    ],
+    "lastSeen": "2025-11-03T13:05:18.366Z",
+    "createdAt": "2025-11-03T13:05:18.366Z"
+  },
+  {
+    "userId": "jane-smith",
+    "username": "janesmith",
+    "name": "Jane Smith",
+    "email": "jane@example.com",
+    "profilePicture": "",
+    "gender": "female",
+    "status": "online",
+    "friends": [],
+    "lastSeen": "2025-11-03T13:05:18.374Z",
+    "createdAt": "2025-11-03T13:05:18.374Z"
+  },
+  {
+    "userId": "6908aceaab6539c3f6277876",
+    "username": "pritpal",
+    "name": "pritpal",
+    "email": "pritpal@gmail.com",
+    "profilePicture": "",
+    "gender": "female",
+    "status": "online",
+    "friends": [
+      "6905d013fdd151dfc93aef18",
+      "6905d7d4388c60a895a223d5"
+    ],
+    "lastSeen": "2025-11-03T20:10:14.171Z",
+    "createdAt": "2025-11-03T13:24:03.995Z"
+  },
+  {
+    "userId": "6908b3a30ff8c4d07c7a33ea",
+    "username": "manveer",
+    "name": "manveer",
+    "email": "manveer@gmail.com",
+    "profilePicture": "",
+    "gender": "male",
+    "status": "online",
+    "friends": [],
+    "lastSeen": "2025-11-03T14:00:01.288Z",
+    "createdAt": "2025-11-03T13:52:44.270Z"
+  }
+]
