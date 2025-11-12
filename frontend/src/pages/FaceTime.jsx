@@ -138,10 +138,10 @@ export default function FaceTime() {
         remoteStreamsRef.current.set(targetUserId, stream);
         setRemoteStreams((prev) => ({ ...prev, [targetUserId]: stream }));
 
-        // Disabled audio analysis - not needed
-        // if (stream.getAudioTracks().length > 0) {
-        //   startAnalyzingStream(targetUserId, stream);
-        // }
+        // Enable audio analysis for active speaker detection
+        if (stream.getAudioTracks().length > 0) {
+          startAnalyzingStream(targetUserId, stream);
+        }
       } else {
         console.log(`⚠️ No stream in ontrack event for ${targetUserId}, creating MediaStream manually`);
         let ms = remoteStreamsRef.current.get(targetUserId);
@@ -157,10 +157,10 @@ export default function FaceTime() {
           } catch (err) {
             console.error(`❌ Error adding track:`, err);
           }
-          // Disabled audio analysis
-          // if (e.track.kind === 'audio') {
-          //   startAnalyzingStream(targetUserId, ms);
-          // }
+          // Enable audio analysis for active speaker detection
+          if (e.track.kind === 'audio') {
+            startAnalyzingStream(targetUserId, ms);
+          }
         }
       }
       // Force UI update by setting participants state
@@ -257,9 +257,9 @@ export default function FaceTime() {
       // Set call to active first
       setInCall(true);
 
-      // Disabled audio analysis - not needed
-      // ensureAudioContext();
-      // startAnalyzingStream(me.userId, stream);
+      // Enable audio analysis for active speaker detection
+      ensureAudioContext();
+      startAnalyzingStream(me.userId, stream);
 
       // Wait a bit for DOM to render, then attach stream
       await new Promise(resolve => setTimeout(resolve, 100));
@@ -910,9 +910,12 @@ export default function FaceTime() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 auto-rows-fr relative z-10">
               {/* Local User */}
               <motion.div
-                className={`relative rounded-xl sm:rounded-2xl bg-linear-to-br from-gray-900 to-black flex items-center justify-center w-full h-full min-h-[250px] max-h-[400px] border-2 cursor-pointer ${isSharing
-                  ? 'border-purple-400/70 shadow-[0_0_20px_rgba(168,85,247,0.4)]'
-                  : 'border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
+                className={`relative rounded-xl sm:rounded-2xl bg-linear-to-br from-gray-900 to-black flex items-center justify-center w-full h-full min-h-[250px] max-h-[400px] border-2 cursor-pointer ${
+                  activeSpeakers[me.userId]
+                    ? 'border-emerald-400'
+                    : isSharing
+                    ? 'border-purple-400/70 shadow-[0_0_20px_rgba(168,85,247,0.4)]'
+                    : 'border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
                   }`}
                 style={{ overflow: 'visible' }}
                 onClick={(e) => {
@@ -921,8 +924,28 @@ export default function FaceTime() {
                   }
                 }}
                 initial={{ scale: 0.8, opacity: 0, y: 20 }}
-                animate={{ scale: 1, opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.5, type: "spring" }}
+                animate={activeSpeakers[me.userId] ? {
+                  scale: 1,
+                  opacity: 1,
+                  y: 0,
+                  boxShadow: [
+                    '0 0 20px rgba(16, 185, 129, 0.6)',
+                    '0 0 40px rgba(16, 185, 129, 0.9)',
+                    '0 0 20px rgba(16, 185, 129, 0.6)'
+                  ],
+                  borderColor: [
+                    'rgba(16, 185, 129, 0.8)',
+                    'rgba(16, 185, 129, 1)',
+                    'rgba(16, 185, 129, 0.8)'
+                  ]
+                } : { scale: 1, opacity: 1, y: 0 }}
+                transition={activeSpeakers[me.userId] ? {
+                  scale: { delay: 0.3, duration: 0.5, type: "spring" },
+                  opacity: { delay: 0.3, duration: 0.5, type: "spring" },
+                  y: { delay: 0.3, duration: 0.5, type: "spring" },
+                  boxShadow: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
+                  borderColor: { duration: 1.5, repeat: Infinity, ease: "easeInOut" }
+                } : { delay: 0.3, duration: 0.5, type: "spring" }}
                 whileHover={{ scale: 1.03, y: -5, boxShadow: "0 20px 40px rgba(16, 185, 129, 0.3)" }}
               >
                 {/* Inner container to clip video while allowing emojis to overflow */}
@@ -1002,7 +1025,11 @@ export default function FaceTime() {
               {participants.map((uid, index) => (
                 <motion.div
                   key={uid}
-                  className="relative rounded-xl sm:rounded-2xl bg-linear-to-br from-gray-900 to-black flex items-center justify-center w-full h-full min-h-[250px] max-h-[400px] border-2 cursor-pointer border-blue-500/40 shadow-[0_0_10px_rgba(59,130,246,0.2)]"
+                  className={`relative rounded-xl sm:rounded-2xl bg-linear-to-br from-gray-900 to-black flex items-center justify-center w-full h-full min-h-[250px] max-h-[400px] border-2 cursor-pointer ${
+                    activeSpeakers[uid]
+                      ? 'border-emerald-400'
+                      : 'border-blue-500/40 shadow-[0_0_10px_rgba(59,130,246,0.2)]'
+                  }`}
                   style={{ overflow: 'visible' }}
                   onClick={(e) => {
                     if (e.target === e.currentTarget || e.target.tagName === 'VIDEO') {
@@ -1010,9 +1037,29 @@ export default function FaceTime() {
                     }
                   }}
                   initial={{ scale: 0.8, opacity: 0, y: 20 }}
-                  animate={{ scale: 1, opacity: 1, y: 0 }}
+                  animate={activeSpeakers[uid] ? {
+                    scale: 1,
+                    opacity: 1,
+                    y: 0,
+                    boxShadow: [
+                      '0 0 20px rgba(16, 185, 129, 0.6)',
+                      '0 0 40px rgba(16, 185, 129, 0.9)',
+                      '0 0 20px rgba(16, 185, 129, 0.6)'
+                    ],
+                    borderColor: [
+                      'rgba(16, 185, 129, 0.8)',
+                      'rgba(16, 185, 129, 1)',
+                      'rgba(16, 185, 129, 0.8)'
+                    ]
+                  } : { scale: 1, opacity: 1, y: 0 }}
                   exit={{ scale: 0.8, opacity: 0, y: 20 }}
-                  transition={{ delay: 0.3 + (index * 0.1), duration: 0.5, type: "spring" }}
+                  transition={activeSpeakers[uid] ? {
+                    scale: { delay: 0.3 + (index * 0.1), duration: 0.5, type: "spring" },
+                    opacity: { delay: 0.3 + (index * 0.1), duration: 0.5, type: "spring" },
+                    y: { delay: 0.3 + (index * 0.1), duration: 0.5, type: "spring" },
+                    boxShadow: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
+                    borderColor: { duration: 1.5, repeat: Infinity, ease: "easeInOut" }
+                  } : { delay: 0.3 + (index * 0.1), duration: 0.5, type: "spring" }}
                   whileHover={{ scale: 1.03, y: -5, boxShadow: "0 20px 40px rgba(59, 130, 246, 0.3)" }}
                 >
                   {/* Inner container to clip video while allowing emojis to overflow */}
