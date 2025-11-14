@@ -106,7 +106,7 @@ const Navbar = () => {
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                         >
-                            KP <span className="text-rose-500">Dev</span>
+                            Uni <span className="text-rose-500">Space</span>
                         </motion.div>
                     </Link>
 
