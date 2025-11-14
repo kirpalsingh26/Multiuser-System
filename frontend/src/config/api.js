@@ -14,16 +14,22 @@
 
 // Get the backend base URL from environment
 const BACKEND_BASE = import.meta.env.VITE_BACKEND_BASE_URL || 'http://localhost:3001';
+const FRIENDS_API_BASE = import.meta.env.VITE_FRIENDS_API_BASE_URL || 'http://localhost:3002';
 
 // API endpoints (relative paths that will be appended to BACKEND_BASE)
 const API_PATH = import.meta.env.VITE_API_URL || '/api';
-const FRIENDS_PATH = import.meta.env.VITE_FRIENDS_API_URL || '/friends-api';
 const SOCKET_PATH = import.meta.env.VITE_TTT_SOCKET_URL || '/socket.io';
 
 // Construct full URLs by combining base with paths
 export const API_BASE = BACKEND_BASE + API_PATH;
-export const FRIENDS_API = BACKEND_BASE + FRIENDS_PATH;
+export const FRIENDS_API = FRIENDS_API_BASE + API_PATH;
 export const SOCKET_URL = BACKEND_BASE + SOCKET_PATH;
+
+// Auth endpoints (directly on backend base, not under /api)
+export const AUTH_BASE = BACKEND_BASE;
+
+// Backend base for static files (uploads, etc.)
+export const BACKEND_BASE_URL = BACKEND_BASE;
 
 // External APIs
 export const DICEBEAR_API = import.meta.env.VITE_DICEBEAR_API || 'https://api.dicebear.com/7.x/avataaars/svg';

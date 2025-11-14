@@ -8,7 +8,7 @@ import axios from 'axios';
 import { io } from 'socket.io-client';
 import debounce from 'lodash/debounce';
 import { useStoredUser } from '../hooks/useStoredUser';
-import { API_BASE, FRIENDS_API } from '../config/api';
+import { API_BASE, FRIENDS_API, BACKEND_BASE_URL } from '../config/api';
 
 // Helper function to format date in 12-hour format
 const formatDateTime12Hour = (dateString) => {
@@ -103,7 +103,7 @@ const Profile = () => {
 
     try {
       // Search by name, username, or userId
-      const response = await axios.get(`${FRIENDS_API}/api/users/search?q=${encodeURIComponent(query)}`, {
+      const response = await axios.get(`${FRIENDS_API}/users/search?q=${encodeURIComponent(query)}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` , 'x-user-id': user.userId }
       });
       
@@ -256,7 +256,7 @@ const Profile = () => {
     const upsert = async () => {
       try {
         if (!user?.userId) return;
-        await axios.post(`${FRIENDS_API}/api/users`, {
+        await axios.post(`${FRIENDS_API}/users`, {
           userId: user.userId,
           username: user.username || user.name,
           name: user.name,
@@ -273,10 +273,10 @@ const Profile = () => {
         const token = localStorage.getItem('token');
         if (!user?.userId) return;
         const [requestsRes, friendsRes] = await Promise.all([
-          axios.get(`${FRIENDS_API}/api/friends/requests`, {
+          axios.get(`${FRIENDS_API}/friends/requests`, {
             headers: { Authorization: `Bearer ${token}`, 'x-user-id': user.userId }
           }),
-          axios.get(`${FRIENDS_API}/api/friends/friends`, {
+          axios.get(`${FRIENDS_API}/friends/friends`, {
             headers: { Authorization: `Bearer ${token}`, 'x-user-id': user.userId }
           })
         ]);
@@ -360,7 +360,7 @@ const Profile = () => {
   // compute display src for profile picture
   useEffect(() => {
     if (user.profilePicture) {
-      setDisplaySrc(`${API_BASE}/uploads/${user.profilePicture}`);
+      setDisplaySrc(`${BACKEND_BASE_URL}/uploads/${user.profilePicture}`);
     } else if (user.gender === 'female') {
       setDisplaySrc(femaleAvatar);
     } else {
@@ -439,7 +439,7 @@ const Profile = () => {
   const handleSendFriendRequest = async (targetUserId) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.post(`${FRIENDS_API}/api/friends/send-request/${targetUserId}`, {}, {
+      await axios.post(`${FRIENDS_API}/friends/send-request/${targetUserId}`, {}, {
         headers: { Authorization: `Bearer ${token}`, 'x-user-id': user.userId }
       });
 
@@ -455,7 +455,7 @@ const Profile = () => {
   const handleDeleteFriend = async (friendUserId) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`${FRIENDS_API}/api/friends/${friendUserId}`, {
+      await axios.delete(`${FRIENDS_API}/friends/${friendUserId}`, {
         headers: { Authorization: `Bearer ${token}`, 'x-user-id': user.userId }
       });
 
@@ -472,7 +472,7 @@ const Profile = () => {
     try {
       const token = localStorage.getItem('token');
       
-      await axios.post(`${FRIENDS_API}/api/friends/respond-request/${senderUserId}`, {
+      await axios.post(`${FRIENDS_API}/friends/respond-request/${senderUserId}`, {
         action: 'accept'
       }, {
         headers: { Authorization: `Bearer ${token}`, 'x-user-id': user.userId }
@@ -480,10 +480,10 @@ const Profile = () => {
 
       // Refetch both friend requests and friends list to get updated data
       const [requestsRes, friendsRes] = await Promise.all([
-        axios.get(`${FRIENDS_API}/api/friends/requests`, {
+        axios.get(`${FRIENDS_API}/friends/requests`, {
           headers: { Authorization: `Bearer ${token}`, 'x-user-id': user.userId }
         }),
-        axios.get(`${FRIENDS_API}/api/friends/friends`, {
+        axios.get(`${FRIENDS_API}/friends/friends`, {
           headers: { Authorization: `Bearer ${token}`, 'x-user-id': user.userId }
         })
       ]);
@@ -501,14 +501,14 @@ const Profile = () => {
   const handleRejectRequest = async (senderUserId) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.post(`${FRIENDS_API}/api/friends/respond-request/${senderUserId}`, {
+      await axios.post(`${FRIENDS_API}/friends/respond-request/${senderUserId}`, {
         action: 'reject'
       }, {
         headers: { Authorization: `Bearer ${token}`, 'x-user-id': user.userId }
       });
 
       // Refetch friend requests to get updated data
-      const requestsRes = await axios.get(`${FRIENDS_API}/api/friends/requests`, {
+      const requestsRes = await axios.get(`${FRIENDS_API}/friends/requests`, {
         headers: { Authorization: `Bearer ${token}`, 'x-user-id': user.userId }
       });
       setFriendRequests(requestsRes.data || []);
@@ -813,7 +813,7 @@ const Profile = () => {
                               ></motion.div>
                               <div className="relative w-20 h-20 bg-linear-to-br from-rose-500/30 to-purple-500/30 rounded-2xl overflow-hidden border-3 border-white/10 group-hover:border-rose-500/50 transition-all duration-300 shadow-xl">
                                 <img
-                                  src={u.profilePicture ? `${API_BASE}/uploads/${u.profilePicture}` : (u.gender === 'female' ? femaleAvatar : maleAvatar)}
+                                  src={u.profilePicture ? `${BACKEND_BASE_URL}/uploads/${u.profilePicture}` : (u.gender === 'female' ? femaleAvatar : maleAvatar)}
                                   alt={u.username || u.name || u.userId}
                                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                                 />
@@ -954,7 +954,7 @@ const Profile = () => {
                             <div className="relative w-20 h-20 bg-linear-to-br from-green-500/30 to-emerald-500/30 rounded-2xl overflow-hidden border-3 border-white/10 group-hover:border-green-500/50 transition-all duration-300 shadow-xl">
                               <img
                                 src={request.sender.profilePicture ? 
-                                     `${API_BASE}/uploads/${request.sender.profilePicture}` : 
+                                     `${BACKEND_BASE_URL}/uploads/${request.sender.profilePicture}` : 
                                      request.sender.gender === 'female' ? femaleAvatar : maleAvatar}
                                 alt={request.sender.username || request.sender.name}
                                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
@@ -1126,7 +1126,7 @@ const Profile = () => {
                           <div className="relative shrink-0">
                             <div className="w-14 h-14 rounded-full border-2 border-white/10 overflow-hidden">
                               <img
-                                src={friend.profilePicture ? `${API_BASE}/uploads/${friend.profilePicture}` : (friend.gender === 'female' ? femaleAvatar : maleAvatar)}
+                                src={friend.profilePicture ? `${BACKEND_BASE_URL}/uploads/${friend.profilePicture}` : (friend.gender === 'female' ? femaleAvatar : maleAvatar)}
                                 alt={friend.name || friend.username || friend.userId}
                                 className="w-full h-full object-cover"
                               />

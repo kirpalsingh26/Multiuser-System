@@ -80,7 +80,7 @@ async function start() {
     try {
       if (!dbConnected) return res.status(503).json({ error: 'Database not connected' });
       const q = (req.query.q || req.query.name || req.query.username || '').trim();
-      if (!q) return res.json({ users: [] });
+      if (!q) return res.json([]);
 
       // Search by username or email (partial, case-insensitive)
       let users = await User.find({ 
@@ -90,7 +90,7 @@ async function start() {
         ]
       }).select('-password').limit(20);
 
-      res.json({ users });
+      res.json(users);
     } catch (err) {
       console.error('[API] search error', err);
       res.status(500).json({ error: err.message });

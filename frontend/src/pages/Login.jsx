@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import 'remixicon/fonts/remixicon.css';
-import { API_BASE } from '../config/api';
+import { AUTH_BASE } from '../config/api';
 
 const Login = () => {
     const [formData, setFormData] = useState({
@@ -15,7 +15,7 @@ const Login = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
                 // Send login request
-                axios.post(`${API_BASE}/login`, formData)
+                axios.post(`${AUTH_BASE}/login`, formData)
                     .then(res => {
                         console.log('Login successful:', res.data);
                         // store user in localStorage

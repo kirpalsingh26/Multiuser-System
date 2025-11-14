@@ -3,7 +3,7 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import 'remixicon/fonts/remixicon.css';
-import { API_BASE } from '../config/api';
+import { AUTH_BASE } from '../config/api';
 
 const Register = () => {
     const [formData, setFormData] = useState({
@@ -17,7 +17,7 @@ const Register = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-                axios.post(`${API_BASE}/register`, formData)
+                axios.post(`${AUTH_BASE}/register`, formData)
                     .then(response => {
                         console.log('Registration successful:', response.data);
                         // After registering, redirect user to login so they can authenticate

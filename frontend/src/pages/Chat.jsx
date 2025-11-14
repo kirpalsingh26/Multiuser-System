@@ -20,7 +20,7 @@ import {
   RiSettings3Line,
 } from "react-icons/ri";
 import FriendListItem from "../components/FriendListItem";
-import { API_BASE, FRIENDS_API, SOCKET_URL, DICEBEAR_API } from "../config/api";
+import { API_BASE, FRIENDS_API, SOCKET_URL, DICEBEAR_API, BACKEND_BASE_URL } from "../config/api";
 import maleAvatar from "../assets/male_avatar.png";
 import femaleAvatar from "../assets/female_avatar.png";
 
@@ -53,7 +53,7 @@ const Avatar = ({ seed, size = 40, online = false, className = "", profilePictur
   // Use real profile picture if available, otherwise fall back to default gender avatar, else dicebear
   let url;
   if (profilePicture) {
-    url = `${API_BASE}/uploads/${profilePicture}`;
+    url = `${BACKEND_BASE_URL}/uploads/${profilePicture}`;
   } else if (gender === 'female') {
     url = femaleAvatar;
   } else if (gender === 'male') {
@@ -438,7 +438,7 @@ export default function ChatApp() {
         setLoadingFriends(true);
         const token = localStorage.getItem('token');
         if (!user?.userId) return;
-        const res = await axios.get(`${FRIENDS_API}/api/friends/friends`, {
+        const res = await axios.get(`${FRIENDS_API}/friends/friends`, {
           headers: { Authorization: `Bearer ${token}`, 'x-user-id': user.userId }
         });
         console.log('[Chat] Loaded friends:', res.data);

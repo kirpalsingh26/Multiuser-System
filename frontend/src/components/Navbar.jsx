@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import maleAvatar from '../assets/male_avatar.png';
 import femaleAvatar from '../assets/female_avatar.png';
 import { API_BASE } from '../config/api';
-import { AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import 'remixicon/fonts/remixicon.css';
 
