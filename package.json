@@ -7,6 +7,7 @@
     "install": "echo 'Using frontend workspace'",
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
+    "vercel-build": "npm run build",
     "preview": "npm --prefix frontend run preview",
     "lint": "npm --prefix frontend run lint"
   }
