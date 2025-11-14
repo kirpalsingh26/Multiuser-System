@@ -1,6 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { Navigate } from 'react-router-dom';
 import { FaLock } from 'react-icons/fa';
 import { useStoredUser } from '../hooks/useStoredUser';
 

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState, useMemo } from "react";
 import { useParams, useNavigate } from 'react-router-dom';
-import { motion } from "framer-motion";
 import { io } from "socket.io-client";
 import {
   RiMicLine,

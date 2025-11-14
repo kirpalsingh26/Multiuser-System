@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import maleAvatar from '../assets/male_avatar.png';
 import femaleAvatar from '../assets/female_avatar.png';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import { io } from 'socket.io-client';
 import debounce from 'lodash/debounce';

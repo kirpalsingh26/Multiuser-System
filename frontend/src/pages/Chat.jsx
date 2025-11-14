@@ -252,8 +252,9 @@ export default function ChatApp() {
       s.off('user:online', onUserOnline);
       s.off('user:offline', onUserOffline);
       s.off('messageReaction', onMessageReaction);
-      try { s.disconnect(); } catch {
+      try { s.disconnect(); } catch (err) {
         /* ignore disconnect errors */
+        console.debug('Socket disconnect error:', err);
       }
     };
   }, [user?.userId]);
@@ -326,7 +327,7 @@ export default function ChatApp() {
     socketRef.current?.emit('reactMessage', { convId, messageId, emoji }, (res) => {
       if (res?.error) console.error('[Chat] reactMessage error:', res.error);
     });
-    setActiveReactionFor(null);
+    setActiveReaction(null);
   };
 
   const openReactions = (messageId) => {
@@ -448,7 +449,9 @@ export default function ChatApp() {
           // Ensure chat panel becomes visible on mobile by syncing the route too
           try {
             navigate(`/chat/${firstId}`);
-          } catch {}
+          } catch (navErr) {
+            console.debug('Navigation error:', navErr);
+          }
         }
       } catch (e) {
         console.error('[Chat] load friends failed', e?.response?.data || e.message);
