@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -30,7 +31,10 @@ async function start() {
   }
 
   const app = express();
-  app.use(cors());
+  app.use(cors({
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    credentials: true
+  }));
   app.use(bodyParser.json());
 
   // Helper: get current user from Authorization header "Bearer <userId>"

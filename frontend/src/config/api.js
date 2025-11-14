@@ -1,34 +1,40 @@
 /**
  * Centralized API Configuration
  * 
- * This file contains all backend URLs used across the application.
- * Change these values to switch between local development and production servers.
+ * This file constructs all backend URLs used across the application.
+ * URLs are built from environment variables defined in .env and .env.production.
  * 
- * Environment variables (defined in .env file) will override these defaults.
+ * IMPORTANT: All URLs now use VITE_BACKEND_BASE_URL as the base.
+ * Set VITE_BACKEND_BASE_URL in your .env files:
+ * - Development (.env): http://localhost:3001
+ * - Production (.env.production): https://your-backend-url.vercel.app
+ * 
+ * This single variable controls all backend endpoints, making deployment easier.
  */
 
-// Main API server (authentication, user profiles)
-export const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+// Get the backend base URL from environment
+const BACKEND_BASE = import.meta.env.VITE_BACKEND_BASE_URL || 'http://localhost:3001';
 
-// Friends API server (friends management, social features)
-export const FRIENDS_API = import.meta.env.VITE_FRIENDS_API_URL || 'http://localhost:3002';
+// API endpoints (relative paths that will be appended to BACKEND_BASE)
+const API_PATH = import.meta.env.VITE_API_URL || '/api';
+const FRIENDS_PATH = import.meta.env.VITE_FRIENDS_API_URL || '/friends-api';
+const SOCKET_PATH = import.meta.env.VITE_TTT_SOCKET_URL || '/socket.io';
 
-// Socket.IO server (real-time features: chat, games, drawing, video calls)
-export const SOCKET_URL = import.meta.env.VITE_TTT_SOCKET_URL || 'http://localhost:4000';
+// Construct full URLs by combining base with paths
+export const API_BASE = BACKEND_BASE + API_PATH;
+export const FRIENDS_API = BACKEND_BASE + FRIENDS_PATH;
+export const SOCKET_URL = BACKEND_BASE + SOCKET_PATH;
 
 // External APIs
-export const DICEBEAR_API = 'https://api.dicebear.com/7.x/avataaars/svg';
+export const DICEBEAR_API = import.meta.env.VITE_DICEBEAR_API || 'https://api.dicebear.com/7.x/avataaars/svg';
 
-/**
- * Usage Examples:
- * 
- * For production, update your .env file:
- * VITE_API_URL=https://your-api.example.com
- * VITE_FRIENDS_API_URL=https://your-friends-api.example.com
- * VITE_TTT_SOCKET_URL=https://your-socket.example.com
- * 
- * Or update the defaults above directly:
- * export const API_BASE = 'https://your-api.example.com';
- * export const FRIENDS_API = 'https://your-friends-api.example.com';
- * export const SOCKET_URL = 'https://your-socket.example.com';
- */
+// Log configuration in development
+if (import.meta.env.DEV) {
+  console.log('API Configuration:', {
+    BACKEND_BASE,
+    API_BASE,
+    FRIENDS_API,
+    SOCKET_URL,
+    DICEBEAR_API
+  });
+}

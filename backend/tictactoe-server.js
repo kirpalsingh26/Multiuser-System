@@ -1,4 +1,5 @@
 // Simple Socket.io backend for multiplayer Tic Tac Toe
+require('dotenv').config();
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -7,14 +8,18 @@ try { mongoose = require('mongoose'); } catch { /* optional */ }
 const cors = require('cors');
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  credentials: true
+}));
 const server = http.createServer(app);
 const io = new Server(server, {
   // Allow larger payloads for image attachments
   maxHttpBufferSize: 5 * 1024 * 1024, // 5 MB
   cors: {
-    origin: '*',
-    methods: ['GET', 'POST']
+    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    methods: ['GET', 'POST'],
+    credentials: true
   }
 });
 
