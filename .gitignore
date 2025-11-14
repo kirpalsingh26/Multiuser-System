@@ -1,0 +1,70 @@
+# Node / JavaScript
+node_modules/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Vite / Build outputs
+dist/
+build/
+out/
+.storybook-out/
+storybook-static/
+.vite/
+.eslintcache
+*.tsbuildinfo
+
+# Coverage
+coverage/
+
+# Caches
+.cache/
+.parcel-cache/
+.fusebox/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+.Spotlight-V100
+.Trashes
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Package manager (Yarn Berry)
+.yarn/*
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+
+# Deployment / Tools
+.vercel/
+.netlify/
+.turbo/
+
+# Firebase
+.firebase/
+
+# Misc
+*.iml

@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+// Showcase GIF assets replacing large emoji icons
+import chatGif from '../assets/Chat.gif';
+import videoCallGif from '../assets/Video call.gif';
+import drawingGif from '../assets/drawing.gif';
+import ticTacToeGif from '../assets/Tic Tac Toe.gif';
+import loadingGif from '../assets/loading.gif';
 
 // Decorative floating orb
 const AnimatedOrb = () => (
@@ -47,6 +53,7 @@ const FeatureCard = ({ icon, title, text, delay = 0 }) => (
 );
 
 const Home = () => {
+  const prefersReducedMotion = useReducedMotion();
   // Stats animation
   const stats = [
     { label: 'Messages Sent', value: 128450 },
@@ -86,6 +93,9 @@ const Home = () => {
     { q: 'Avatar fallback chain?', a: 'Profile picture → gender default → generated DiceBear avatar ensures identity.' }
   ];
   const [openFaq, setOpenFaq] = useState(null);
+  // GIF load states for skeletons
+  const [gifLoaded, setGifLoaded] = useState({ chat: false, video: false, drawing: false, game: false });
+  const handleGifLoad = (key) => setGifLoaded(g => ({ ...g, [key]: true }));
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-neutral-950 text-gray-100 flex flex-col">
@@ -470,15 +480,35 @@ const Home = () => {
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
               />
               
-              <div className="absolute inset-0 flex items-center justify-center">
-                <motion.div
-                  className="text-8xl"
-                  animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  💬
-                </motion.div>
-              </div>
+              <motion.div className="absolute inset-0 flex items-center justify-center" aria-label="Animated preview: Real-Time Chat" role="img">
+                {!gifLoaded.chat && (
+                  <motion.div
+                    className="absolute w-[60%] h-[60%] rounded-xl bg-gray-800/40 backdrop-blur flex items-center justify-center overflow-hidden"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                  >
+                    <motion.img src={loadingGif} alt="Loading" className="w-10 h-10 opacity-60" aria-hidden draggable={false} />
+                    <motion.div
+                      className="absolute inset-0 bg-linear-to-r from-gray-700/10 via-gray-600/10 to-gray-700/10"
+                      animate={prefersReducedMotion ? {} : { x: ['-100%', '100%'] }}
+                      transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
+                      style={{ backgroundSize: '200% 100%' }}
+                    />
+                  </motion.div>
+                )}
+                <motion.img
+                  src={chatGif}
+                  alt="Animated preview of real-time chat messaging interface"
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="high"
+                  onLoad={() => handleGifLoad('chat')}
+                  className={`w-[72%] h-[72%] object-contain select-none pointer-events-none ${gifLoaded.chat ? 'opacity-100' : 'opacity-0'}`}
+                  animate={prefersReducedMotion ? { scale: 1, rotate: 0 } : { scale: [1, 1.06, 1], rotate: [0, 4, -4, 0] }}
+                  transition={{ duration: 4, repeat: prefersReducedMotion ? 0 : Infinity, ease: 'easeInOut' }}
+                  draggable={false}
+                />
+              </motion.div>
               {/* Decorative elements */}
               <motion.div
                 className="absolute top-4 right-4 w-20 h-20 rounded-full bg-cyan-500/20 blur-2xl"
@@ -636,15 +666,34 @@ const Home = () => {
               <motion.div
                 className="absolute inset-0 bg-linear-to-br from-indigo-500/20 via-transparent to-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <motion.div
-                  className="text-8xl"
-                  animate={{ scale: [1, 1.1, 1], rotate: [0, -5, 5, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  📹
-                </motion.div>
-              </div>
+              <motion.div className="absolute inset-0 flex items-center justify-center" aria-label="Animated preview: Video Calling" role="img">
+                {!gifLoaded.video && (
+                  <motion.div
+                    className="absolute w-[60%] h-[60%] rounded-xl bg-gray-800/40 backdrop-blur flex items-center justify-center overflow-hidden"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                  >
+                    <motion.img src={loadingGif} alt="Loading" className="w-10 h-10 opacity-60" aria-hidden draggable={false} />
+                    <motion.div
+                      className="absolute inset-0 bg-linear-to-r from-gray-700/10 via-gray-600/10 to-gray-700/10"
+                      animate={prefersReducedMotion ? {} : { x: ['-100%', '100%'] }}
+                      transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
+                      style={{ backgroundSize: '200% 100%' }}
+                    />
+                  </motion.div>
+                )}
+                <motion.img
+                  src={videoCallGif}
+                  alt="Animated preview of video calling session interface"
+                  loading="lazy"
+                  decoding="async"
+                  onLoad={() => handleGifLoad('video')}
+                  className={`w-[72%] h-[72%] object-contain select-none pointer-events-none ${gifLoaded.video ? 'opacity-100' : 'opacity-0'}`}
+                  animate={prefersReducedMotion ? { scale: 1, rotate: 0 } : { scale: [1, 1.06, 1], rotate: [0, -4, 4, 0] }}
+                  transition={{ duration: 4, repeat: prefersReducedMotion ? 0 : Infinity, ease: 'easeInOut' }}
+                  draggable={false}
+                />
+              </motion.div>
               <motion.div
                 className="absolute bottom-4 left-4 w-24 h-24 rounded-full bg-indigo-500/20 blur-2xl"
                 animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.8, 0.5] }}
@@ -695,15 +744,34 @@ const Home = () => {
               <motion.div
                 className="absolute inset-0 bg-linear-to-br from-pink-500/20 via-transparent to-orange-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <motion.div
-                  className="text-8xl"
-                  animate={{ scale: [1, 1.1, 1], rotate: [0, 10, -10, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  🎨
-                </motion.div>
-              </div>
+              <motion.div className="absolute inset-0 flex items-center justify-center" aria-label="Animated preview: Collaborative Drawing" role="img">
+                {!gifLoaded.drawing && (
+                  <motion.div
+                    className="absolute w-[60%] h-[60%] rounded-xl bg-gray-800/40 backdrop-blur flex items-center justify-center overflow-hidden"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                  >
+                    <motion.img src={loadingGif} alt="Loading" className="w-10 h-10 opacity-60" aria-hidden draggable={false} />
+                    <motion.div
+                      className="absolute inset-0 bg-linear-to-r from-gray-700/10 via-gray-600/10 to-gray-700/10"
+                      animate={prefersReducedMotion ? {} : { x: ['-100%', '100%'] }}
+                      transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
+                      style={{ backgroundSize: '200% 100%' }}
+                    />
+                  </motion.div>
+                )}
+                <motion.img
+                  src={drawingGif}
+                  alt="Animated preview of collaborative drawing canvas interface"
+                  loading="lazy"
+                  decoding="async"
+                  onLoad={() => handleGifLoad('drawing')}
+                  className={`w-[72%] h-[72%] object-contain select-none pointer-events-none ${gifLoaded.drawing ? 'opacity-100' : 'opacity-0'}`}
+                  animate={prefersReducedMotion ? { scale: 1, rotate: 0 } : { scale: [1, 1.06, 1], rotate: [0, 8, -8, 0] }}
+                  transition={{ duration: 4, repeat: prefersReducedMotion ? 0 : Infinity, ease: 'easeInOut' }}
+                  draggable={false}
+                />
+              </motion.div>
               <motion.div
                 className="absolute top-1/2 right-8 w-16 h-16 rounded-full bg-pink-500/20 blur-xl"
                 animate={{ y: [-20, 20, -20], opacity: [0.5, 0.8, 0.5] }}
@@ -860,15 +928,34 @@ const Home = () => {
               <motion.div
                 className="absolute inset-0 bg-linear-to-br from-emerald-500/20 via-transparent to-teal-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
               />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <motion.div
-                  className="text-8xl"
-                  animate={{ scale: [1, 1.15, 1], rotate: [0, 15, -15, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  🎮
-                </motion.div>
-              </div>
+              <motion.div className="absolute inset-0 flex items-center justify-center" aria-label="Animated preview: Interactive Gaming" role="img">
+                {!gifLoaded.game && (
+                  <motion.div
+                    className="absolute w-[60%] h-[60%] rounded-xl bg-gray-800/40 backdrop-blur flex items-center justify-center overflow-hidden"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                  >
+                    <motion.img src={loadingGif} alt="Loading" className="w-10 h-10 opacity-60" aria-hidden draggable={false} />
+                    <motion.div
+                      className="absolute inset-0 bg-linear-to-r from-gray-700/10 via-gray-600/10 to-gray-700/10"
+                      animate={prefersReducedMotion ? {} : { x: ['-100%', '100%'] }}
+                      transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
+                      style={{ backgroundSize: '200% 100%' }}
+                    />
+                  </motion.div>
+                )}
+                <motion.img
+                  src={ticTacToeGif}
+                  alt="Animated preview of interactive gaming tic-tac-toe interface"
+                  loading="lazy"
+                  decoding="async"
+                  onLoad={() => handleGifLoad('game')}
+                  className={`w-[72%] h-[72%] object-contain select-none pointer-events-none ${gifLoaded.game ? 'opacity-100' : 'opacity-0'}`}
+                  animate={prefersReducedMotion ? { scale: 1, rotate: 0 } : { scale: [1, 1.08, 1], rotate: [0, 12, -12, 0] }}
+                  transition={{ duration: 4, repeat: prefersReducedMotion ? 0 : Infinity, ease: 'easeInOut' }}
+                  draggable={false}
+                />
+              </motion.div>
               <motion.div
                 className="absolute top-8 left-8 w-20 h-20 rounded-full bg-emerald-500/20 blur-2xl"
                 animate={{ scale: [1, 1.4, 1], opacity: [0.5, 0.8, 0.5] }}
@@ -1143,7 +1230,7 @@ const Home = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="text-sm font-semibold text-white">Project IOT Platform</div>
+            <div className="text-sm font-semibold text-white">Uni Space Platform</div>
             <div className="mt-2">&copy; {new Date().getFullYear()} All rights reserved.</div>
           </motion.div>
           <motion.div 
